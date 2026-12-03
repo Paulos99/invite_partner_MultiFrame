@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Копирование шаблона письма</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f3f4f6;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #1c1e21;
+  }
+  .container {
+    text-align: center;
+    max-width: 600px;
+    padding: 40px 20px;
+  }
+  
+  /* Огромная кнопка */
+  button {
+    background-color: #01644f;
+    color: #ffffff;
+    border: none;
+    padding: 30px 60px;
+    font-size: 32px;
+    font-weight: bold;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 10px 25px rgba(1, 100, 79, 0.3);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+  }
+  
+  button:hover {
+    background-color: #013d30;
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(1, 100, 79, 0.4);
+  }
+  
+  button:active {
+    transform: translateY(2px);
+    box-shadow: 0 5px 15px rgba(1, 100, 79, 0.2);
+  }
+  
+  button.success {
+    background-color: #10b981; /* Яркий зеленый цвет успеха */
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+  }
+
+  /* Блок с инструкцией (появляется после копирования) */
+  #instructions {
+    display: none;
+    margin-top: 40px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    text-align: left;
+    animation: fadeIn 0.5s ease-out;
+    border-top: 6px solid #01644f;
+  }
+  
+  #instructions h2 {
+    margin-top: 0;
+    color: #01644f;
+    font-size: 24px;
+    text-align: center;
+  }
+  
+  #instructions p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: #14211c;
+  }
+  
+  #instructions .highlight {
+    background-color: #e8f5e9;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    color: #01644f;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Скрываем само письмо так, чтобы скрипт мог его скопировать */
+  #email-content {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    width: 100%;
+    max-width: 640px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  
+  <!-- Кнопка -->
+  <button id="copyBtn" onclick="copyEmail()">
+    📋 Скопировать письмо
+  </button>
+
+  <!-- Инструкция после нажатия -->
+  <div id="instructions">
+    <h2>✅ Письмо в буфере обмена!</h2>
+    <p>1. Создайте <b>новое письмо</b> в своей почте.</p>
+    <p>2. Нажмите <span class="highlight">Ctrl + V</span> в тело письма (или «Вставить»).</p>
+    <p>3. Укажите получателя и тему: <b>«Приглашение в кабинет партнёра MultiFrame»</b>.</p>
+    <p>4. Отправьте письмо. Готово!</p>
+  </div>
+
+  <!-- НЕВИДИМОЕ ПИСЬМО (отсюда берется текст для копирования) -->
+  <div id="email-content">
+    <table class="pg" bgcolor="#f3f4f6" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="color: rgb(28, 30, 33); font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; background-color: rgb(243, 244, 246); background-image: linear-gradient(rgb(243, 244, 246), rgb(243, 244, 246)); margin: 0px; padding: 0px; width: 760px;"><colgroup><col></colgroup><tbody><tr><td align="center" style="padding: 32px 12px 28px;"><table class="mails-lexical-table" width="640" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 640px; max-width: 640px; font-family: Arial, Helvetica, sans-serif;"><colgroup><col></colgroup><tbody><tr><td bgcolor="#01644f" class="br" style="background-color: rgb(1, 100, 79); background-image: linear-gradient(rgb(1, 100, 79), rgb(1, 100, 79)); border-radius: 12px 12px 0px 0px; padding: 36px 32px 34px;"><p><img src="https://partner.stp-multiframe.ru/cabinet/logo-multiframe.png" alt="MultiFrame" style="width: 190px; height: 32px;"></p><p style="margin: 0px; padding: 34px 0px 0px; font-size: 32px; line-height: 1.2; font-weight: bold; color: rgb(254, 254, 254); font-family: Arial, Helvetica, sans-serif;"><b><strong class="mails-lexical-bold" style="color: rgb(254, 254, 254); font-family: Arial, Helvetica, sans-serif; font-size: 32px; white-space: pre-wrap;">Кабинет партнёра</strong></b></p></td></tr><tr><td bgcolor="#fefefe" class="lt" style="background-color: rgb(254, 254, 254); background-image: linear-gradient(rgb(254, 254, 254), rgb(254, 254, 254)); padding: 36px 32px 12px;"><p class="tx" style="margin: 0px 0px 16px; font-size: 16px; line-height: 1.6; color: rgb(20, 33, 28); font-family: Arial, Helvetica, sans-serif;"><span style="color: rgb(20, 33, 28); white-space: pre-wrap;">Уважаемый партнёр!</span></p><p class="tx" style="margin: 0px 0px 16px; font-size: 16px; line-height: 1.6; color: rgb(20, 33, 28); font-family: Arial, Helvetica, sans-serif;"><span style="color: rgb(20, 33, 28); white-space: pre-wrap;">Мы открываем </span><b><strong class="mails-lexical-bold" style="color: rgb(20, 33, 28); white-space: pre-wrap;">кабинет партнёра StP MultiFrame</strong></b><span style="color: rgb(20, 33, 28); white-space: pre-wrap;">, собственный цифровой сервис StP, созданный специально для вас. Наша цель: помочь вам вывести продажи MultiFrame на новый уровень.</span></p><p class="tx" style="margin: 0px; font-size: 16px; line-height: 1.6; color: rgb(20, 33, 28); font-family: Arial, Helvetica, sans-serif;"><span style="color: rgb(20, 33, 28); white-space: pre-wrap;">Вы в числе первых, кто получает доступ. Подключение займёт 2 минуты.</span></p></td></tr><tr><td bgcolor="#fefefe" class="lt" style="background-color: rgb(254, 254, 254); background-image: linear-gradient(rgb(254, 254, 254), rgb(254, 254, 254)); padding: 32px 20px 34px;"><div style="padding: 0px 12px;"><p style="margin: 0px; padding: 0px 0px 6px; font-size: 21px; line-height: 1.3; font-weight: bold; color: rgb(20, 33, 28); font-family: Arial, Helvetica, sans-serif;"><b><strong class="mails-lexical-bold" style="color: rgb(20, 33, 28); font-family: Arial, Helvetica, sans-serif; font-size: 21px; white-space: pre-wrap;">Видеоинструкция: с чего начать (2 мин)</strong></b></p><p class="tx" style="margin: 0px 0px 18px; font-size: 16px; line-height: 1.6; color: rgb(20, 33, 28); font-family: Arial, Helvetica, sans-serif;"><span style="color: rgb(20, 33, 28); white-space: pre-wrap;">Как зарегистрировать компанию и подключить всю команду по одной ссылке.</span></p></div><div style="padding: 0px 12px;"><a href="https://partner.stp-multiframe.ru/cabinet/media/onboarding.mp4" target="_blank" class="mails-lexical-link"><img src="https://partner.stp-multiframe.ru/cabinet/media/onboarding-poster.png" alt="Видеоинструкция: как подключиться к кабинету партнёра, 2 минуты" style="width: 576px;"></a></div><div style="padding: 18px 12px 0px;"><table class="mails-lexical-table" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 576px; max-width: 576px;"><colgroup><col></colgroup><tbody><tr><td align="center" bgcolor="#01644f" style="background-color: rgb(1, 100, 79); border-radius: 8px; padding: 16px 24px;"><p><a href="https://partner.stp-multiframe.ru/cabinet/media/onboarding.mp4" target="_blank" class="mails-lexical-link"><span style="color: rgb(254, 254, 254); white-space: pre-wrap;">Смотреть видео</span></a></p></td></tr></tbody></table></div></td></tr><tr><td bgcolor="#013d30" class="dp" style="background-color: rgb(1, 61, 48); background-image: linear-gradient(rgb(1, 61, 48), rgb(1, 61, 48)); padding: 36px 32px 38px;"><p style="margin: 0px; padding: 0px 0px 16px; font-size: 21px; line-height: 1.3; font-weight: bold; color: rgb(254, 254, 254); font-family: Arial, Helvetica, sans-serif;"><b><strong class="mails-lexical-bold" style="color: rgb(254, 254, 254); font-family: Arial, Helvetica, sans-serif; font-size: 21px; white-space: pre-wrap;">Как подключиться</strong></b></p><table class="mails-lexical-table" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation"><colgroup><col><col></colgroup><tbody><tr><td valign="top" width="28" class="tw" style="padding: 0px 0px 12px; font-size: 16px; line-height: 1.6; font-weight: bold; color: rgb(254, 254, 254); font-family: Arial, Helvetica, sans-serif;"><p><b><strong class="mails-lexical-bold" style="color: rgb(254, 254, 254); white-space: pre-wrap;">1.</strong></b></p></td><td valign="top" class="tw" style="padding: 0px 0px 12px; font-size: 16px; line-height: 1.6; color: rgb(254, 254, 254); font-family: Arial, Helvetica, sans-serif;"><p><span style="color: rgb(254, 254, 254); white-space: pre-wrap;">Нажмите кнопку ниже.</span></p></td></tr><tr><td valign="top" width="28" class="tw" style="padding: 0px 0px 12px; font-size: 16px; line-height: 1.6; font-weight: bold; color: rgb(254, 254, 254); font-family: Arial, Helvetica, sans-serif;"><p><b><strong class="mails-lexical-bold" style="color: rgb(254, 254, 254); white-space: pre-wrap;">2.</strong></b></p></td><td valign="top" class="tw" style="padding: 0px 0px 12px; font-size: 16px; line-height: 1.6; color: rgb(254, 254, 254); font-family: Arial, Helvetica, sans-serif;"><p><span style="color: rgb(254, 254, 254); white-space: pre-wrap;">Впишите имя, компанию, город, придумайте логин и пароль.</span></p></td></tr><tr><td valign="top" width="28" class="tw" style="padding: 0px; font-size: 16px; line-height: 1.6; font-weight: bold; color: rgb(254, 254, 254); font-family: Arial, Helvetica, sans-serif;"><p><b><strong class="mails-lexical-bold" style="color: rgb(254, 254, 254); white-space: pre-wrap;">3.</strong></b></p></td><td valign="top" class="tw" style="padding: 0px; font-size: 16px; line-height: 1.6; color: rgb(254, 254, 254); font-family: Arial, Helvetica, sans-serif;"><p><span style="color: rgb(254, 254, 254); white-space: pre-wrap;">Скопируйте адрес кабинета из браузера и отправьте в рабочий чат. Сотрудники зарегистрируются сами, а вы или ваш менеджер одобрите заявки.</span></p></td></tr></tbody></table><div style="margin-top: 28px;"><table class="mails-lexical-table" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width: 576px; max-width: 576px;"><colgroup><col></colgroup><tbody><tr><td align="center" bgcolor="#fefefe" style="background-color: rgb(254, 254, 254); border-radius: 8px; padding: 16px 24px;"><p><a href="https://partner.stp-multiframe.ru/cabinet/#/register" target="_blank" class="mails-lexical-link"><span style="color: rgb(1, 100, 79); white-space: pre-wrap;">Получить доступ</span></a></p></td></tr></tbody></table></div><p class="t2" style="margin: 14px 0px 0px; font-size: 15px; line-height: 1.6; color: rgb(214, 236, 227); font-family: Arial, Helvetica, sans-serif;"><span style="color: rgb(214, 236, 227); white-space: pre-wrap;">Кабинет откроется сразу после регистрации.</span></p></td></tr><tr><td bgcolor="#fefefe" class="lt" style="background-color: rgb(254, 254, 254); background-image: linear-gradient(rgb(254, 254, 254), rgb(254, 254, 254)); padding: 36px 32px 0px;"><p style="margin: 0px; padding: 0px 0px 4px; font-size: 21px; line-height: 1.3; font-weight: bold; color: rgb(20, 33, 28); font-family: Arial, Helvetica, sans-serif;"><b><strong class="mails-lexical-bold" style="color: rgb(20, 33, 28); font-family: Arial, Helvetica, sans-serif; font-size: 21px; white-space: pre-wrap;">Что даёт кабинет</strong></b></p><table class="mails-lexical-table" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation"><colgroup><col></colgroup><tbody><tr><td style="padding: 14px 0px; font-size: 16px; line-height: 1.6; color: rgb(20, 33, 28); font-family: Arial, Helvetica, sans-serif;"><p><b><strong class="mails-lexical-bold" style="color: rgb(1, 100, 79); white-space: pre-wrap;">Удобные инструменты продаж.</strong></b><span style="color: rgb(20, 33, 28); white-space: pre-wrap;"> </span><span style="color: rgb(20, 33, 28); white-space: pre-wrap;">Проблемомер наглядно показывает клиенту, насколько тише станет его комната.</span></p></td></tr><tr><td style="padding: 14px 0px; font-size: 16px; line-height: 1.6; color: rgb(20, 33, 28); font-family: Arial, Helvetica, sans-serif; border-top: 1px solid rgb(228, 231, 235);"><p><b><strong class="mails-lexical-bold" style="color: rgb(1, 100, 79); white-space: pre-wrap;">Автоматический расчёт сметы и КП.</strong></b><span style="color: rgb(20, 33, 28); white-space: pre-wrap;"> </span><span style="color: rgb(20, 33, 28); white-space: pre-wrap;">Готовое предложение для клиента за пару минут.</span></p></td></tr><tr><td style="padding: 14px 0px; font-size: 16px; line-height: 1.6; color: rgb(20, 33, 28); font-family: Arial, Helvetica, sans-serif; border-top: 1px solid rgb(228, 231, 235);"><p><b><strong class="mails-lexical-bold" style="color: rgb(1, 100, 79); white-space: pre-wrap;">Обучение сотрудников.</strong></b><span style="color: rgb(20, 33, 28); white-space: pre-wrap;"> </span><span style="color: rgb(20, 33, 28); white-space: pre-wrap;">Материалы и тренажёр с готовыми ответами на вопросы клиентов.</span></p></td></tr><tr><td style="padding: 14px 0px; font-size: 16px; line-height: 1.6; color: rgb(20, 33, 28); font-family: Arial, Helvetica, sans-serif; border-top: 1px solid rgb(228, 231, 235);"><p><b><strong class="mails-lexical-bold" style="color: rgb(1, 100, 79); white-space: pre-wrap;">Аналитика.</strong></b><span style="color: rgb(20, 33, 28); white-space: pre-wrap;"> </span><span style="color: rgb(20, 33, 28); white-space: pre-wrap;">Сколько пришло заявок и на каком этапе клиенты уходят.</span></p></td></tr><tr><td style="padding: 14px 0px; font-size: 16px; line-height: 1.6; color: rgb(20, 33, 28); font-family: Arial, Helvetica, sans-serif; border-top: 1px solid rgb(228, 231, 235);"><p><b><strong class="mails-lexical-bold" style="color: rgb(1, 100, 79); white-space: pre-wrap;">Координация работы.</strong></b><span style="color: rgb(20, 33, 28); white-space: pre-wrap;"> </span><span style="color: rgb(20, 33, 28); white-space: pre-wrap;">Замеры, монтажи и задачи команды в одном месте.</span></p></td></tr></tbody></table></td></tr><tr><td bgcolor="#fefefe" class="lt" style="background-color: rgb(254, 254, 254); background-image: linear-gradient(rgb(254, 254, 254), rgb(254, 254, 254)); border-radius: 0px 0px 12px 12px; padding: 34px 32px 38px;"><p class="tx" style="margin: 0px 0px 16px; font-size: 16px; line-height: 1.6; color: rgb(20, 33, 28); font-family: Arial, Helvetica, sans-serif;"><span style="color: rgb(20, 33, 28); white-space: pre-wrap;">Если что-то не получается, просто ответьте на это письмо, поможем.</span></p><p class="tx" style="margin: 0px 0px 16px; font-size: 16px; line-height: 1.6; color: rgb(20, 33, 28); font-family: Arial, Helvetica, sans-serif;"><span style="color: rgb(20, 33, 28); white-space: pre-wrap;">Спасибо, что вы с нами. Будем рады видеть вашу компанию в кабинете.</span></p><p class="tx" style="margin: 24px 0px 0px; font-size: 16px; line-height: 1.6; color: rgb(20, 33, 28); font-family: Arial, Helvetica, sans-serif;"><span style="color: rgb(20, 33, 28); white-space: pre-wrap;">С уважением,</span><br><span style="color: rgb(20, 33, 28); white-space: pre-wrap;">команда StP MultiFrame</span></p></td></tr><tr><td class="tm" style="padding: 20px 32px 0px; font-size: 13px; line-height: 1.6; color: rgb(78, 93, 86); font-family: Arial, Helvetica, sans-serif;"><p><span style="color: rgb(78, 93, 86); white-space: pre-wrap;">Если кнопка не работает, откройте ссылку: </span><a href="https://partner.stp-multiframe.ru/cabinet/#/register" target="_blank" class="mails-lexical-link"><u><span class="mails-lexical-underline" style="color: rgb(1, 100, 79); white-space: pre-wrap;">partner.stp-multiframe.ru/cabinet/#/register</span></u></a></p></td></tr></tbody></table></td></tr></tbody></table><p><br></p>
+  </div>
+
+</div>
+
+<script>
+  function copyEmail() {
+    const emailContent = document.getElementById('email-content');
+    const btn = document.getElementById('copyBtn');
+    const instructions = document.getElementById('instructions');
+    
+    // Создаем диапазон выделения
+    const range = document.createRange();
+    range.selectNodeContents(emailContent);
+    
+    // Очищаем предыдущее выделение и добавляем новое
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    
+    try {
+      // Копируем выделенный контент
+      const successful = document.execCommand('copy');
+      
+      if (successful) {
+        // Меняем кнопку
+        btn.innerHTML = '✅ Письмо скопировано!';
+        btn.classList.add('success');
+        
+        // Показываем инструкцию
+        instructions.style.display = 'block';
+      } else {
+        alert('Не удалось скопировать. Пожалуйста, выделите письмо мышкой и нажмите Ctrl+C');
+      }
+    } catch (err) {
+      alert('Ошибка при копировании. Попробуйте выделить текст мышкой и нажать Ctrl+C');
+    }
+    
+    // Снимаем выделение, чтобы не было синего фона
+    sel.removeAllRanges();
+  }
+</script>
+
+</body>
+</html>
